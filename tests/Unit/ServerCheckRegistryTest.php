@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\ServerChecks\StatusCode;
 use App\Services\ServerChecks\ServerCheckRegistry;
 use Illuminate\Support\Facades\Config;
 
@@ -10,7 +11,7 @@ it('returns all configured checks', function () {
 
     expect($all)->toBeArray()
         ->and($all)->toHaveKey('StatusCode')
-        ->and($all['StatusCode']['job'])->toBe(App\Jobs\ServerChecks\StatusCode::class);
+        ->and($all['StatusCode']['job'])->toBe(StatusCode::class);
 });
 
 it('builds defaults from job classes', function () {

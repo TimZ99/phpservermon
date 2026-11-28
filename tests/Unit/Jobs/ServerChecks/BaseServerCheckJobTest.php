@@ -1,24 +1,10 @@
 <?php
 
-use App\Jobs\ServerChecks\BaseServerCheckJob;
+namespace Tests\Unit\Jobs\ServerChecks;
+
 use App\Services\ServerChecks\ServerCheckRunStore;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-
-class DummyServerCheckJob extends BaseServerCheckJob
-{
-    public bool $performed = false;
-
-    protected function perform(array $payload, array $settings): void
-    {
-        $this->performed = true;
-    }
-
-    protected function checkName(): string
-    {
-        return 'DummyCheck';
-    }
-}
 
 function putDummyPayload(array $settings): array
 {

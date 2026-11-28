@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\LaravelPasskeys\Models\Concerns\HasPasskeys;
 use Spatie\LaravelPasskeys\Models\Concerns\InteractsWithPasskeys;
@@ -41,7 +42,7 @@ use Spatie\LaravelPasskeys\Models\Concerns\InteractsWithPasskeys;
  */
 class User extends Authenticatable implements HasPasskeys
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, InteractsWithPasskeys, Notifiable;
 
     /**
@@ -91,7 +92,7 @@ class User extends Authenticatable implements HasPasskeys
     /**
      * Get the servers the user is attached to.
      *
-     * @return BelongsToMany<\App\Models\Server>
+     * @return BelongsToMany<Server>
      */
     public function servers(): BelongsToMany
     {
@@ -99,7 +100,7 @@ class User extends Authenticatable implements HasPasskeys
     }
 
     /**
-     * @return HasMany<\App\Models\NotificationPreference>
+     * @return HasMany<NotificationPreference>
      */
     public function notificationPreferences(): HasMany
     {

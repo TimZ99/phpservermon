@@ -1,20 +1,12 @@
 <?php
 
+namespace Tests\Unit\Providers;
+
 use App\Providers\SettingsConfigServiceProvider;
 use App\Settings\GeneralSettings;
 use App\Settings\NotificationSettings;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-
-class TestableSettingsConfigServiceProvider extends SettingsConfigServiceProvider
-{
-    public bool $canConnect = true;
-
-    protected function canConnectToDatabase(): bool
-    {
-        return $this->canConnect;
-    }
-}
 
 beforeEach(function () {
     NotificationSettings::fake([]);

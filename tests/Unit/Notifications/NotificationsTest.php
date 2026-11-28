@@ -22,7 +22,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    \Mockery::close();
+    Mockery::close();
 });
 
 it('respects explicit channels and builds messages for dynamic notification', function () {
@@ -109,7 +109,7 @@ it('sends telegram messages using toTelegram when available', function () {
     $notifiable = User::factory()->make(['telegram_user_id' => 999]);
     $notification = new CustomTelegramNotification;
 
-    $telegram = \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
+    $telegram = Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
     $telegram->shouldReceive('create')->once()->with('Hello 999')->andReturnSelf();
     $telegram->shouldReceive('token')->once()->with('token-123')->andReturnSelf();
     $telegram->shouldReceive('to')->once()->with(999)->andReturnSelf();
@@ -123,7 +123,7 @@ it('falls back to notification data text when toTelegram is missing', function (
     $notifiable = User::factory()->make(['telegram_user_id' => 456]);
     $notification = new DataOnlyNotification;
 
-    $telegram = \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
+    $telegram = Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
     $telegram->shouldReceive('create')->once()->with('Fallback text')->andReturnSelf();
     $telegram->shouldReceive('token')->once()->with('token-123')->andReturnSelf();
     $telegram->shouldReceive('to')->once()->with(456)->andReturnSelf();
@@ -137,7 +137,7 @@ it('skips telegram sending when routeNotificationFor returns null', function () 
     $notifiable = User::factory()->make(['telegram_user_id' => null]);
     $notification = new CustomTelegramNotification;
 
-    \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage')
+    Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage')
         ->shouldReceive('create')->never();
 
     $channel->send($notifiable, $notification);
@@ -148,7 +148,7 @@ it('uses default telegram message when notification has no data', function () {
     $notifiable = User::factory()->make(['telegram_user_id' => 321]);
     $notification = new class extends Notification {};
 
-    $telegram = \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
+    $telegram = Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
     $telegram->shouldReceive('create')->once()->with('You have a new notification.')->andReturnSelf();
     $telegram->shouldReceive('token')->once()->with('token-123')->andReturnSelf();
     $telegram->shouldReceive('to')->once()->with(321)->andReturnSelf();
@@ -162,7 +162,7 @@ it('sends notifications using legacy telegram channel when user id available', f
     $notifiable = User::factory()->make(['telegram_user_id' => 123]);
     $notification = new DataOnlyNotification;
 
-    $telegram = \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
+    $telegram = Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage');
     $telegram->shouldReceive('create')->once()->with('Fallback text')->andReturnSelf();
     $telegram->shouldReceive('token')->once()->with('token-123')->andReturnSelf();
     $telegram->shouldReceive('to')->once()->with(123)->andReturnSelf();
@@ -176,7 +176,7 @@ it('does not send legacy telegram notification when user lacks chat id', functio
     $notifiable = User::factory()->make(['telegram_user_id' => null]);
     $notification = new DataOnlyNotification;
 
-    \Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage')
+    Mockery::mock('alias:NotificationChannels\Telegram\TelegramMessage')
         ->shouldReceive('create')->never();
 
     $channel->send($notifiable, $notification);

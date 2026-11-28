@@ -141,7 +141,7 @@ it('falls back to default channels when no preference matches', function () {
 
 it('normalizes custom channel names to lowercase keys', function () {
     $settings = app(NotificationSettings::class);
-    $proxy = new class($settings) extends \App\Services\Notifications\NotificationPreferenceService
+    $proxy = new class($settings) extends NotificationPreferenceService
     {
         public function exposeChannelKey(string $channel): string
         {

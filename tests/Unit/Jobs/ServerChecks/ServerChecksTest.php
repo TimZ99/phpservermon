@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Unit\Jobs\ServerChecks;
+
 use App\Jobs\ServerChecks\Concerns\InteractsWithCertificate;
 use App\Jobs\ServerChecks\ContentRegex;
 use App\Jobs\ServerChecks\Headers;
@@ -187,22 +189,6 @@ it('detects when HTTPS is active', function () {
     invokePerform($job, serverPayload($server, ['curl' => ['info' => ['url' => 'http://ssl.test']]]), SSLActive::defaults());
     expect(CheckHistory::where('name', 'SSL_active')->where('status', 'fail')->exists())->toBeTrue();
 });
-
-class TestableCertificateValid extends SSLCertificateValid
-{
-    protected function extractCertificate(array $payload): ?array
-    {
-        return $payload['certificate'] ?? parent::extractCertificate($payload);
-    }
-}
-
-class TestableSSLExpiration extends SSLExpiration
-{
-    protected function extractCertificate(array $payload): ?array
-    {
-        return $payload['certificate'] ?? parent::extractCertificate($payload);
-    }
-}
 
 it('evaluates ssl certificate validity states', function () {
     $server = Server::factory()->create(['ip' => 'https://cert-valid.test']);

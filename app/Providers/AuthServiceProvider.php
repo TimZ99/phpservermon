@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Server;
+use App\Models\User;
+use App\Policies\ServerPolicy;
+use App\Policies\UserPolicy;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Gate;
@@ -14,8 +18,8 @@ class AuthServiceProvider extends ServiceProvider
      */
     public static function boot(): void
     {
-        Gate::policy(\App\Models\Server::class, \App\Policies\ServerPolicy::class);
-        Gate::policy(\App\Models\User::class, \App\Policies\UserPolicy::class);
+        Gate::policy(Server::class, ServerPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
 
         Gate::before(function ($user, string $ability, array $arguments = []) {
             // Check if this is a policy call (i.e., has a model or alias)
@@ -45,13 +49,13 @@ class AuthServiceProvider extends ServiceProvider
             return null; // allow normal policy/gate evaluation to proceed
         });
 
-        Gate::define('config:manage', function (\App\Models\User $user): Response {
+        Gate::define('config:manage', function (User $user): Response {
             return $user->hasScope('config:manage')
                 ? Response::allow()
                 : Response::deny('Sorry can\'t let you in.');
         });
 
-        Gate::define('not-suspended', function (\App\Models\User $user): Response {
+        Gate::define('not-suspended', function (User $user): Response {
             /**
              * Check if the user is suspended.
              *

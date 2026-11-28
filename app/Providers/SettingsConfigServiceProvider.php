@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Settings\GeneralSettings;
+use App\Settings\NotificationSettings;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -40,8 +42,8 @@ class SettingsConfigServiceProvider extends ServiceProvider
 
         try {
             // get settings
-            $generalSettings = app(\App\Settings\GeneralSettings::class);
-            $notificationSettings = app(\App\Settings\NotificationSettings::class);
+            $generalSettings = app(GeneralSettings::class);
+            $notificationSettings = app(NotificationSettings::class);
 
             // Set config
             config([

@@ -2,6 +2,8 @@
 
 namespace App\Notifications\Channels;
 
+use App\Models\User;
+use App\Settings\NotificationSettings;
 use Illuminate\Notifications\Notification;
 use NotificationChannels\Telegram\TelegramMessage;
 
@@ -30,7 +32,7 @@ class TelegramChannel
             return;
         }
 
-        $settings = app(\App\Settings\NotificationSettings::class);
+        $settings = app(NotificationSettings::class);
 
         TelegramMessage::create($this->createMessage($notification))
             ->token($settings->telegram_bot_token)
@@ -39,7 +41,7 @@ class TelegramChannel
     }
 }
 
-class TelegramChannelUser extends \App\Models\User
+class TelegramChannelUser extends User
 {
     /**
      * Route notifications for the Telegram channel.

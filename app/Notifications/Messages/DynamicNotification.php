@@ -2,6 +2,8 @@
 
 namespace App\Notifications\Messages;
 
+use App\Notifications\Channels\Telegram\TelegramChannel;
+use App\Settings\NotificationSettings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -40,7 +42,7 @@ class DynamicNotification extends Notification
         }
         $channels = [];
 
-        $settings = app(\App\Settings\NotificationSettings::class);
+        $settings = app(NotificationSettings::class);
 
         // Channel resolution is based on global settings and available user contact info
         if ($settings->email_global_enabled && ! empty($notifiable->email)) {
@@ -48,7 +50,7 @@ class DynamicNotification extends Notification
         }
 
         if ($settings->telegram_global_enabled && ! empty($notifiable->telegram_user_id)) {
-            $channels[] = \App\Notifications\Channels\Telegram\TelegramChannel::class;
+            $channels[] = TelegramChannel::class;
         }
 
         return array_unique($channels);

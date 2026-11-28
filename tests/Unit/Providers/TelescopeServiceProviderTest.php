@@ -73,7 +73,7 @@ it('filters entries for non-local environments', function () {
 
 it('defines the viewTelescope gate', function () {
     $provider = new TelescopeServiceProvider(app());
-    $method = new \ReflectionMethod(TelescopeServiceProvider::class, 'gate');
+    $method = new ReflectionMethod(TelescopeServiceProvider::class, 'gate');
     $method->setAccessible(true);
     $method->invoke($provider);
 

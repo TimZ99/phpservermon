@@ -50,5 +50,5 @@ it('skips unknown check jobs and logs a warning', function () {
 
     Log::shouldHaveReceived('warning')
         ->once()
-        ->with('Attempted to queue unknown server check', \Mockery::subset(['check' => 'StatusCode']));
+        ->with('Attempted to queue unknown server check', Mockery::subset(['check' => 'StatusCode']));
 });

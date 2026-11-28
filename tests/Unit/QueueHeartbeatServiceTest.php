@@ -44,7 +44,7 @@ it('stores queue heartbeat for at least ten minutes', function () {
     $service = new QueueHeartbeatService;
     $service->record('curl');
 
-    $cacheKey = (new \ReflectionClass($service))->getConstant('CACHE_KEY_PREFIX').'curl';
+    $cacheKey = (new ReflectionClass($service))->getConstant('CACHE_KEY_PREFIX').'curl';
 
     $lastBeat = Cache::get($cacheKey);
     expect($lastBeat)->not->toBeNull();

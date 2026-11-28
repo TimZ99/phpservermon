@@ -1,14 +1,8 @@
 <?php
 
+namespace Tests\Unit\Casts;
+
 use App\Casts\EncryptedCheckSettings;
-use Illuminate\Database\Eloquent\Model;
-
-class FakeServerModel extends Model
-{
-    protected $guarded = [];
-
-    protected $table = 'servers';
-}
 
 it('encrypts sensitive values and decrypts them automatically', function () {
     $cast = new EncryptedCheckSettings;

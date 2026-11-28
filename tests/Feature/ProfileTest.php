@@ -135,7 +135,7 @@ it('reports error when telegram notification fails', function () {
 
     Notification::shouldReceive('send')
         ->once()
-        ->andThrow(new \Exception('boom'));
+        ->andThrow(new Exception('boom'));
 
     $this->actingAs($user)
         ->get(route('profile.test.telegram'))

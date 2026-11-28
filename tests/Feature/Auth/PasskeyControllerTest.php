@@ -10,6 +10,7 @@ use Spatie\LaravelPasskeys\Models\Concerns\HasPasskeys;
 use Spatie\LaravelPasskeys\Models\Passkey;
 use Symfony\Component\Uid\Uuid;
 use Webauthn\PublicKeyCredentialDescriptor;
+use Webauthn\PublicKeyCredentialSource;
 use Webauthn\TrustPath\EmptyTrustPath;
 
 use function Pest\Laravel\actingAs;
@@ -129,7 +130,7 @@ class FakeStorePasskeyAction extends StorePasskeyAction
         $binary = base64_decode(strtr($rawId, '-_', '+/'), true) ?: $rawId;
         $credentialId = self::normalize($binary);
 
-        $source = \Webauthn\PublicKeyCredentialSource::create(
+        $source = PublicKeyCredentialSource::create(
             $credentialId,
             PublicKeyCredentialDescriptor::CREDENTIAL_TYPE_PUBLIC_KEY,
             [],

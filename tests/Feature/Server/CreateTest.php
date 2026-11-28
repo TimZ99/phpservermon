@@ -72,7 +72,7 @@ it('returns to the form with an error when creation fails unexpectedly', functio
     $dispatcher = Server::getEventDispatcher();
     Server::flushEventListeners();
     Server::saving(function () {
-        throw new \RuntimeException('save failed');
+        throw new RuntimeException('save failed');
     });
 
     try {

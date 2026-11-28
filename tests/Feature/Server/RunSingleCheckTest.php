@@ -2,7 +2,9 @@
 
 use App\Models\Server;
 use App\Models\User;
+use App\Services\Queue\QueueHeartbeatService;
 use App\Services\ServerChecks\RunServerCheckService;
+use App\Services\ServerChecks\ServerCheckChainBuilder;
 use App\Services\ServerChecks\ServerCheckRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -26,8 +28,8 @@ class FakeServerCheckRegistry extends ServerCheckRegistry
 
 beforeEach(function () {
     app()->instance(ServerCheckRegistry::class, new FakeServerCheckRegistry(
-        app(App\Services\Queue\QueueHeartbeatService::class),
-        app(App\Services\ServerChecks\ServerCheckChainBuilder::class)
+        app(QueueHeartbeatService::class),
+        app(ServerCheckChainBuilder::class)
     ));
 });
 

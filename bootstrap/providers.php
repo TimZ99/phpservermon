@@ -1,7 +1,11 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\AuthServiceProvider;
+use App\Providers\SettingsConfigServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\AuthServiceProvider::class,
-    App\Providers\SettingsConfigServiceProvider::class,
+    AppServiceProvider::class,
+    AuthServiceProvider::class,
+    SettingsConfigServiceProvider::class,
 ];

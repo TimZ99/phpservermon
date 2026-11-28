@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Bus;
 uses(RefreshDatabase::class);
 
 afterEach(function () {
-    \Mockery::close();
+    Mockery::close();
 });
 
 it('dispatches chains on the curl queue when workers are alive', function () {
@@ -24,7 +24,7 @@ it('dispatches chains on the curl queue when workers are alive', function () {
         ],
     ]);
 
-    $heartbeat = \Mockery::mock(QueueHeartbeatService::class);
+    $heartbeat = Mockery::mock(QueueHeartbeatService::class);
     $heartbeat->shouldReceive('isAlive')->once()->with(QueueName::CURL)->andReturnTrue();
     app()->instance(QueueHeartbeatService::class, $heartbeat);
 
@@ -48,7 +48,7 @@ it('falls back to sync connection when heartbeat is stale', function () {
         ],
     ]);
 
-    $heartbeat = \Mockery::mock(QueueHeartbeatService::class);
+    $heartbeat = Mockery::mock(QueueHeartbeatService::class);
     $heartbeat->shouldReceive('isAlive')->once()->with(QueueName::CURL)->andReturnFalse();
     app()->instance(QueueHeartbeatService::class, $heartbeat);
 

@@ -2,6 +2,7 @@
 
 namespace App\Notifications\Channels\Telegram;
 
+use App\Settings\NotificationSettings;
 use Illuminate\Notifications\Notification;
 use NotificationChannels\Telegram\TelegramMessage;
 
@@ -37,7 +38,7 @@ class TelegramChannel
             return;
         }
 
-        $settings = app(\App\Settings\NotificationSettings::class);
+        $settings = app(NotificationSettings::class);
 
         $message = $this->buildMessage($notifiable, $notification);
 

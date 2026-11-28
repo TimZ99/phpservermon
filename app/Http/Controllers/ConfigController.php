@@ -7,6 +7,8 @@ use App\Http\Requests\ConfigUpdateRequest;
 use App\Services\Queue\QueueHeartbeatService;
 use App\Settings\GeneralSettings;
 use App\Settings\NotificationSettings;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Config;
 
 /**
@@ -23,7 +25,7 @@ class ConfigController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function edit()
     {
@@ -31,7 +33,7 @@ class ConfigController extends Controller
 
         // Return the config edit page
         $generalSettings = app(GeneralSettings::class);
-        $notificationSettings = app(\App\Settings\NotificationSettings::class);
+        $notificationSettings = app(NotificationSettings::class);
 
         // Some values also have a value in Config::get of the .ENV file.
         return view('config.edit', [
@@ -54,8 +56,8 @@ class ConfigController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param  Request  $request
+     * @return Response
      */
     public function update(
         ConfigUpdateRequest $request,

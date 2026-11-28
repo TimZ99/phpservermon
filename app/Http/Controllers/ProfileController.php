@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UserUpdateRequest;
 use App\Notifications\Messages\DynamicNotification;
+use App\Settings\NotificationSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        $notificationSettings = app(\App\Settings\NotificationSettings::class);
+        $notificationSettings = app(NotificationSettings::class);
 
         return view('profile.edit', [
             'user' => $request->user()->loadMissing('passkeys'),
@@ -66,7 +67,7 @@ class ProfileController extends Controller
 
     public function test_telegram()
     {
-        $settings = app(\App\Settings\NotificationSettings::class);
+        $settings = app(NotificationSettings::class);
 
         if (! $settings->telegram_global_enabled || empty($settings->telegram_bot_token)) {
             return Redirect::route('profile.edit')->with('status', 'telegram-disabled');

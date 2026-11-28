@@ -2,6 +2,7 @@
 
 use App\Providers\AppServiceProvider;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Telescope\TelescopeServiceProvider;
 
 function setAppEnvironment(string $environment): void
 {
@@ -16,7 +17,7 @@ it('registers telescope provider when running locally', function () {
     $provider = new AppServiceProvider(app());
     $provider->register();
 
-    expect(app()->getLoadedProviders())->toHaveKey(\Laravel\Telescope\TelescopeServiceProvider::class);
+    expect(app()->getLoadedProviders())->toHaveKey(TelescopeServiceProvider::class);
 
     setAppEnvironment($previous);
 });

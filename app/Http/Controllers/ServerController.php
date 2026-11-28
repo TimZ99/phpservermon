@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Services\ServerChecks\RunServerCheckService;
 use App\Services\ServerChecks\ServerCheckRegistry;
 use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -26,7 +28,7 @@ class ServerController extends Controller
      *
      * This function will show a list of all servers.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function monitorPage()
     {
@@ -95,7 +97,7 @@ class ServerController extends Controller
      *
      * This function will show a list of all servers.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index()
     {
@@ -115,7 +117,7 @@ class ServerController extends Controller
     /**
      * Display the specified resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function show(Server $server)
     {
@@ -147,7 +149,7 @@ class ServerController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function create()
     {
@@ -168,8 +170,8 @@ class ServerController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param  Request  $request
+     * @return Response
      */
     public function store(ServerUpdateRequest $request)
     {
@@ -195,7 +197,7 @@ class ServerController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function edit(Server $server)
     {
@@ -217,9 +219,9 @@ class ServerController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Server  $server
-     * @return \Illuminate\Http\Response
+     * @param  Request  $request
+     * @param  Server  $server
+     * @return Response
      */
     public function update(ServerUpdateRequest $request, $id)
     {
@@ -250,7 +252,7 @@ class ServerController extends Controller
     /**
      * Run the job for the specified server
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function runJob(Server $server, RunServerCheckService $runServerCheck)
     {
@@ -306,7 +308,7 @@ class ServerController extends Controller
      * Remove the specified resource from storage
      * Before deleting the server, detach all users from the server to prevent a foreign key error
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function destroy(Server $server)
     {

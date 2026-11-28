@@ -17,7 +17,7 @@ it('dispatches through orchestrator and stores run ids in session', function () 
         $servers[1]->id => (string) Str::uuid(),
     ];
 
-    $orchestrator = \Mockery::mock(ServerCheckOrchestrator::class);
+    $orchestrator = Mockery::mock(ServerCheckOrchestrator::class);
     $orchestrator->shouldReceive('dispatch')
         ->once()
         ->withArgs(function ($arg) use ($servers) {
@@ -38,7 +38,7 @@ it('can skip session tracking when disabled', function () {
     $server = Server::factory()->create();
     $runId = (string) Str::uuid();
 
-    $orchestrator = \Mockery::mock(ServerCheckOrchestrator::class);
+    $orchestrator = Mockery::mock(ServerCheckOrchestrator::class);
     $orchestrator->shouldReceive('dispatch')
         ->once()
         ->andReturn([$server->id => $runId]);
@@ -50,5 +50,5 @@ it('can skip session tracking when disabled', function () {
 });
 
 afterEach(function () {
-    \Mockery::close();
+    Mockery::close();
 });

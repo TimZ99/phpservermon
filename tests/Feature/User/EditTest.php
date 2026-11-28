@@ -101,7 +101,7 @@ test('shows error when update throws an exception', function () {
     $dispatcher = User::getEventDispatcher();
     User::flushEventListeners();
     User::saving(function () {
-        throw new \RuntimeException('save failed');
+        throw new RuntimeException('save failed');
     });
 
     try {

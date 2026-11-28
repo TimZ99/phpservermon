@@ -59,7 +59,7 @@ it('removes server-user associations when deleting server', function () {
         ->assertRedirect(route('server.index'));
 
     expect(Server::find($server->id))->toBeNull()
-        ->and(\DB::table('server_user')->where('server_id', $server->id)->count())->toBe(0);
+        ->and(DB::table('server_user')->where('server_id', $server->id)->count())->toBe(0);
 });
 
 it('allows users with resource-specific scope to delete that server', function () {
